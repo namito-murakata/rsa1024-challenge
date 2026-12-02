@@ -19,3 +19,7 @@ jobs:
         run: python3 rsa1024_verify.py --selftest
       - name: Run demo
         run: python3 rsa1024_verify.py --demo
+      - name: Generate test vectors
+        run: python3 generate_test_vectors.py
+      - name: Verify test vectors (regeneration check)
+        run: python3 generate_test_vectors.py --check
