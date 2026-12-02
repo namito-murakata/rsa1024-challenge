@@ -1,5 +1,7 @@
 # RSA-1024 Challenge — Open Spec & Reproducible Verification
 
+![CI](https://github.com/namito-murakata/rsa1024-challenge/actions/workflows/ci.yml/badge.svg)
+
 ## Overview
 
 This repository contains the independent verification script for the
