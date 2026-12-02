@@ -23,7 +23,25 @@ python3 rsa1024_verify.py --demo
 
 # Challenge a real RSA-1024 N
 python3 rsa1024_verify.py --N 0x<your_N_hex> --n 1000
+
+# Generate test vectors for cross-language verification
+python3 generate_test_vectors.py
 ```
+
+## Test Vectors (Cross-Language Verification)
+
+For porting the spec to another language, intermediate values are provided:
+
+```sh
+python3 generate_test_vectors.py        # writes test_vectors.json
+python3 generate_test_vectors.py --check  # verify regeneration matches
+```
+
+Test vectors include intermediate values for n = 1, 2, 3, 5, 10, 100:
+- `C0`, `Cn`, `sigma_n`, `Hn`, `kn`
+- Per-step: `C_prev`, `C_next`, `delta`, `sigma`, `theta`, `lambda`, `H`, `k`
+- Keccak-256 KATs (3 vectors)
+- exp mode degeneracy proof
 
 ## Specification
 
